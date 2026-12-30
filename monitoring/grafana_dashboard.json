@@ -1,0 +1,12 @@
+{
+  "title": "Compliance Automation — Playwright & Pytest Telemetry",
+  "tags": ["qa", "sdet", "playwright", "pytest", "ci-cd"],
+  "timezone": "UTC",
+  "panels": [
+    {"id": 1, "title": "Suite Pass Rate (%)", "type": "stat", "targets": [{"expr": "qa_suite_pass_rate_pct"}]},
+    {"id": 2, "title": "Flakiness Rate (%)", "type": "stat", "targets": [{"expr": "qa_suite_flakiness_pct"}]},
+    {"id": 3, "title": "Execution Duration P95 (s)", "type": "timeseries", "targets": [{"expr": "histogram_quantile(0.95, qa_test_duration_seconds_bucket)"}]},
+    {"id": 4, "title": "Critical Defects Caught Pre-Release", "type": "bargauge", "targets": [{"expr": "qa_critical_defects_total"}]}
+  ],
+  "schemaVersion": 39
+}
