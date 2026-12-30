@@ -1,0 +1,18 @@
+default: local
+environments:
+  local:
+    base_url: "127.0.0.1:8080"
+    api_timeout_sec: 10
+    retries: 3
+    headless: true
+    trace_on_failure: true
+  staging:
+    base_url: "staging-compliance.internal"
+    api_timeout_sec: 15
+    retries: 3
+    headless: true
+    trace_on_failure: true
+quality_gates:
+  min_pass_rate_pct: 98.0
+  max_flakiness_pct: 3.0
+  max_p95_duration_sec: 12.0
