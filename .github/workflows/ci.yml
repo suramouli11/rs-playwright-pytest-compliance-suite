@@ -1,39 +1,26 @@
 name: Compliance Automation CI
-
 on:
   push:
-    branches: [ main ]
+    branches: [main]
   pull_request:
-    branches: [ main ]
-
+    branches: [main]
 jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Set up Python 3.11
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-
-      - name: Install Python dependencies
-        run: |
-          python -m pip install --upgrade pip
-          pip install -r requirements.txt
-
-      - name: Install Playwright Chromium
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Install Chromium
         run: python -m playwright install --with-deps chromium
-
-      - name: Run API, POM unit, and headless Chromium E2E tests
-        run: |
-          mkdir -p reports
-          pytest -v --junitxml=reports/junit.xml --html=reports/report.html --self-contained-html
-
-      - name: Upload test reports
+      - name: Run tests
+        run: pytest -v --junitxml=reports/junit.xml --html=reports/report.html --self-contained-html
+      - name: Upload reports
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: compliance-test-reports
-          path: reports/name: Compliance Automation CI
+          path: reports/
