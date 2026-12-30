@@ -1,0 +1,22 @@
+stages:
+  - test
+  - gate
+
+compliance_tests:
+  stage: test
+  image: mcr.microsoft.com/playwright/python:v1.43.0-jammy
+  script:
+    - pip install -r requirements.txt
+    - pytest -n auto --junitxml=reports/junit.xml
+  artifacts:
+    when: always
+    paths:
+      - reports/
+    reports:
+      junit: reports/junit.xml
+
+quality_gate:
+  stage: gate
+  image: python:3.11-slim
+  script:
+    - python scripts/quality_gate.py reports/xray_results.json --min-pass-rate 98.0
