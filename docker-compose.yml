@@ -1,0 +1,8 @@
+services:
+  qa-worker:
+    build: .
+    command: pytest -n 8 --junitxml=reports/junit.xml
+    deploy:
+      replicas: 4
+    volumes:
+      - ./reports:/app/reports
